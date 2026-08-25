@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchAndAnalyzeGitHubProfile } from '@/lib/github';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function POST(req: NextRequest) {
   try {
     const { username } = await req.json();
@@ -11,10 +14,13 @@ export async function POST(req: NextRequest) {
     const result = await fetchAndAnalyzeGitHubProfile(username);
     return NextResponse.json(result);
   } catch (error: any) {
-    console.error('GitHub analysis error:', error);
+    let statusCode = 500;
+    if (error.message?.includes('not found')) statusCode = 404;
+    else if (error.message?.includes('rate limit')) statusCode = 429;
+
     return NextResponse.json(
       { error: error.message || 'Failed to analyze GitHub profile. Please try again.' },
-      { status: error.message?.includes('not found') ? 404 : 500 }
+      { status: statusCode }
     );
   }
 }

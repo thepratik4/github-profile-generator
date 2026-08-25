@@ -60,8 +60,8 @@ export function FeatureShowcase() {
   ];
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-800/80">
-      <div className="text-center max-w-2xl mx-auto mb-12">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-zinc-900">
+      <div className="text-center max-w-2xl mx-auto mb-14">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
           Built for Software Engineers, by Engineers
         </h2>
@@ -76,19 +76,21 @@ export function FeatureShowcase() {
           return (
             <div
               key={idx}
-              className="p-5 rounded-2xl border border-zinc-800/80 bg-zinc-900/40 hover:bg-zinc-900/70 hover:border-zinc-700 transition-all space-y-3 flex flex-col justify-between"
+              className="p-6 rounded-2xl border border-zinc-850 bg-zinc-900/40 hover:bg-zinc-900/80 hover:border-zinc-700 transition-all space-y-4 flex flex-col justify-between group shadow-sm hover:shadow-xl"
             >
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                  <div className="w-10 h-10 rounded-xl bg-zinc-800/80 border border-zinc-700/60 flex items-center justify-center text-zinc-200 group-hover:text-cyan-400 group-hover:border-cyan-500/40 transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700/60">
+                  <span className="text-[10px] font-mono font-medium tracking-wide px-2.5 py-1 rounded-md bg-zinc-800/70 text-zinc-400 border border-zinc-700/50">
                     {f.badge}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-white tracking-tight">{f.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed">{f.description}</p>
+                <h3 className="text-base font-bold text-white tracking-tight group-hover:text-zinc-100 transition-colors">
+                  {f.title}
+                </h3>
+                <p className="text-xs text-zinc-400 leading-relaxed font-normal">{f.description}</p>
               </div>
             </div>
           );

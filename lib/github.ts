@@ -40,13 +40,18 @@ export async function fetchAndAnalyzeGitHubProfile(inputUsernameOrUrl: string): 
     return generateDemoProfile('alex-morgan');
   }
 
+  const authHeaders: Record<string, string> = {
+    Accept: 'application/vnd.github.v3+json',
+    'User-Agent': 'GitProfile-Analyzer/1.0',
+  };
+  if (process.env.GITHUB_TOKEN) {
+    authHeaders['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
   try {
     const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(cleanUsername)}`, {
-      headers: {
-        Accept: 'application/vnd.github.v3+json',
-        'User-Agent': 'GitProfile-Analyzer/1.0',
-      },
-      next: { revalidate: 300 },
+      headers: authHeaders,
+      cache: 'no-store',
     });
 
     if (userRes.status === 404) {
@@ -54,9 +59,7 @@ export async function fetchAndAnalyzeGitHubProfile(inputUsernameOrUrl: string): 
     }
 
     if (userRes.status === 403) {
-      // Rate limited - fall back to realistic enriched profile for user preview with friendly notice
-      console.warn('GitHub API rate limit reached. Using enriched profile synthesis.');
-      return generateDemoProfile(cleanUsername, true);
+      throw new Error(`GitHub API hourly rate limit reached. Please wait a minute or scan again shortly.`);
     }
 
     if (!userRes.ok) {
@@ -71,11 +74,8 @@ export async function fetchAndAnalyzeGitHubProfile(inputUsernameOrUrl: string): 
       const reposRes = await fetch(
         `https://api.github.com/users/${encodeURIComponent(cleanUsername)}/repos?sort=updated&per_page=100`,
         {
-          headers: {
-            Accept: 'application/vnd.github.v3+json',
-            'User-Agent': 'GitProfile-Analyzer/1.0',
-          },
-          next: { revalidate: 300 },
+          headers: authHeaders,
+          cache: 'no-store',
         }
       );
       if (reposRes.ok) {
@@ -91,11 +91,8 @@ export async function fetchAndAnalyzeGitHubProfile(inputUsernameOrUrl: string): 
       const socialsRes = await fetch(
         `https://api.github.com/users/${encodeURIComponent(cleanUsername)}/social_accounts`,
         {
-          headers: {
-            Accept: 'application/vnd.github.v3+json',
-            'User-Agent': 'GitProfile-Analyzer/1.0',
-          },
-          next: { revalidate: 300 },
+          headers: authHeaders,
+          cache: 'no-store',
         }
       );
       if (socialsRes.ok) {
@@ -127,11 +124,7 @@ export async function fetchAndAnalyzeGitHubProfile(inputUsernameOrUrl: string): 
 
     return processGitHubData(userData, reposData, socialAccounts, rawReadmeText);
   } catch (error: any) {
-    if (error.message && error.message.includes('not found')) {
-      throw error;
-    }
-    // Network fallback
-    return generateDemoProfile(cleanUsername, true);
+    throw error;
   }
 }
 

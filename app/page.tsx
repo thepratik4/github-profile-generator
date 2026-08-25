@@ -10,7 +10,7 @@ import { ReadmePreview } from '@/components/preview/ReadmePreview';
 import { createInitialDemoProfile, normalizeProfileData } from '@/lib/initial-data';
 import { ProfileData, TemplatePreset } from '@/types/profile';
 import { applyTemplateToProfile } from '@/lib/templates';
-import { Github, Sparkles, Code2, Heart, ExternalLink } from 'lucide-react';
+import { Github, Sparkles, Code2, Heart, ExternalLink, Zap } from 'lucide-react';
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener('storage', callback);
@@ -95,12 +95,12 @@ export default function HomePage() {
       <nav className="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/25 text-base">
-              ⚡
+            <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-cyan-400 shadow-md">
+              <Zap className="w-5 h-5 fill-cyan-400/20 text-cyan-400" />
             </div>
             <div>
               <span className="font-extrabold text-lg tracking-tight text-white">GitProfile</span>
-              <span className="text-[10px] ml-2 px-2 py-0.5 rounded-full bg-blue-950/60 text-blue-300 border border-blue-800/60 font-semibold uppercase">
+              <span className="text-[10px] ml-2 px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 font-semibold uppercase">
                 Open Source
               </span>
             </div>

@@ -19,6 +19,7 @@ import {
   Mail,
   Linkedin,
   Zap,
+  FolderGit2,
 } from 'lucide-react';
 import { ProfileData, TemplatePreset } from '@/types/profile';
 import confetti from 'canvas-confetti';
@@ -37,8 +38,8 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
   const [githubError, setGithubError] = useState<string | null>(null);
   const [githubResult, setGithubResult] = useState<any | null>(null);
 
-  // Optional manual adjustments
-  const [showAdvanced, setShowAdvanced] = useState(false);
+  // Optional manual adjustments (Open by default as requested)
+  const [showAdvanced, setShowAdvanced] = useState(true);
   const [emailInput, setEmailInput] = useState('');
   const [leetcodeInput, setLeetcodeInput] = useState('');
   const [websiteInput, setWebsiteInput] = useState('');
@@ -50,6 +51,19 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
   // Generation state
   const [isGenerating, setIsGenerating] = useState(false);
   const [generateProgress, setGenerateProgress] = useState(0);
+
+  // Synchronize detected fields strictly with newly scanned profile
+  const applyDetectedData = React.useCallback((data: any) => {
+    setGithubResult(data);
+    const socials = data.detectedSocials || {};
+    const ident = data.identity || {};
+
+    setEmailInput(socials.email || ident.email || '');
+    setLeetcodeInput(socials.leetcode || '');
+    setLinkedinInput(socials.linkedin || '');
+    setWebsiteInput(socials.website || ident.website || '');
+    setRoleInput(ident.headline || ident.developerFingerprint || '');
+  }, []);
 
   // Quick Demo Loader
   const handleQuickDemo = React.useCallback((demoName: string) => {
@@ -87,20 +101,7 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
 
     try {
       const data = await fetchGitHubAnalysis(clean);
-      setGithubResult(data);
-
-      // Auto-populate detected optional fields
-      if (data.detectedSocials) {
-        if (data.detectedSocials.email) setEmailInput((prev) => prev || data.detectedSocials.email);
-        if (data.detectedSocials.leetcode) setLeetcodeInput((prev) => prev || data.detectedSocials.leetcode);
-        if (data.detectedSocials.linkedin) setLinkedinInput((prev) => prev || data.detectedSocials.linkedin);
-        if (data.detectedSocials.website) setWebsiteInput((prev) => prev || data.detectedSocials.website);
-      }
-      if (data.identity) {
-        if (data.identity.email) setEmailInput((prev) => prev || data.identity.email);
-        if (data.identity.website) setWebsiteInput((prev) => prev || data.identity.website);
-        if (data.identity.headline) setRoleInput((prev) => prev || data.identity.headline);
-      }
+      applyDetectedData(data);
       return data;
     } catch (err: any) {
       setGithubError(err.message || 'Failed to analyze GitHub profile.');
@@ -108,7 +109,7 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
     } finally {
       setIsAnalyzingGitHub(false);
     }
-  }, [fetchGitHubAnalysis, handleQuickDemo]);
+  }, [fetchGitHubAnalysis, handleQuickDemo, applyDetectedData]);
 
   // 1. Auto-scan on mount when initialUsername is passed from the first page
   useEffect(() => {
@@ -118,18 +119,7 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
       fetchGitHubAnalysis(clean)
         .then((data) => {
           if (!isMounted) return;
-          setGithubResult(data);
-          if (data.detectedSocials) {
-            if (data.detectedSocials.email) setEmailInput((prev) => prev || data.detectedSocials.email);
-            if (data.detectedSocials.leetcode) setLeetcodeInput((prev) => prev || data.detectedSocials.leetcode);
-            if (data.detectedSocials.linkedin) setLinkedinInput((prev) => prev || data.detectedSocials.linkedin);
-            if (data.detectedSocials.website) setWebsiteInput((prev) => prev || data.detectedSocials.website);
-          }
-          if (data.identity) {
-            if (data.identity.email) setEmailInput((prev) => prev || data.identity.email);
-            if (data.identity.website) setWebsiteInput((prev) => prev || data.identity.website);
-            if (data.identity.headline) setRoleInput((prev) => prev || data.identity.headline);
-          }
+          applyDetectedData(data);
         })
         .catch((err) => {
           if (!isMounted) return;
@@ -142,7 +132,7 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
     return () => {
       isMounted = false;
     };
-  }, [initialUsername, fetchGitHubAnalysis]);
+  }, [initialUsername, fetchGitHubAnalysis, applyDetectedData]);
 
   // 2. Debounced auto-scan when username is typed on the page
   useEffect(() => {
@@ -485,25 +475,30 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
 
               {/* Detected Highlights Badges */}
               <div className="flex flex-wrap gap-1.5 text-[11px]">
-                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/60 flex items-center gap-1 font-mono">
-                  📦 {githubResult.publicRepoCount} Repos
+                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700/60 flex items-center gap-1.5 font-mono">
+                  <FolderGit2 className="w-3 h-3 text-cyan-400" />
+                  <span>{githubResult.publicRepoCount} Repos</span>
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300 border border-zinc-700/60 flex items-center gap-1 font-mono">
-                  ⭐ {githubResult.totalStars} Stars
+                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-amber-300 border border-zinc-700/60 flex items-center gap-1.5 font-mono">
+                  <Star className="w-3 h-3 text-amber-400 fill-amber-400/20" />
+                  <span>{githubResult.totalStars} Stars</span>
                 </span>
                 {githubResult.detectedSocials?.leetcode && (
-                  <span className="px-2 py-0.5 rounded-md bg-amber-950/40 text-amber-300 border border-amber-800/40 flex items-center gap-1 font-mono">
-                    ⚡ LeetCode: @{githubResult.detectedSocials.leetcode}
+                  <span className="px-2 py-0.5 rounded-md bg-amber-950/40 text-amber-300 border border-amber-800/40 flex items-center gap-1.5 font-mono">
+                    <Zap className="w-3 h-3 text-amber-400" />
+                    <span>LeetCode: @{githubResult.detectedSocials.leetcode}</span>
                   </span>
                 )}
                 {githubResult.detectedSocials?.linkedin && (
-                  <span className="px-2 py-0.5 rounded-md bg-blue-950/40 text-blue-300 border border-blue-800/40 flex items-center gap-1 font-mono">
-                    💼 LinkedIn
+                  <span className="px-2 py-0.5 rounded-md bg-blue-950/40 text-blue-300 border border-blue-800/40 flex items-center gap-1.5 font-mono">
+                    <Linkedin className="w-3 h-3 text-blue-400" />
+                    <span>LinkedIn</span>
                   </span>
                 )}
                 {githubResult.detectedSocials?.email && (
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-800/40 flex items-center gap-1 font-mono">
-                    ✉️ Email
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-950/40 text-emerald-300 border border-emerald-800/40 flex items-center gap-1.5 font-mono">
+                    <Mail className="w-3 h-3 text-emerald-400" />
+                    <span>Email</span>
                   </span>
                 )}
               </div>
@@ -628,36 +623,45 @@ export function OnboardingWizard({ initialUsername = '', onComplete, onCancel }:
             type="button"
             onClick={handleGenerateReadme}
             disabled={isGenerating || (!githubResult && !usernameInput.trim())}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 transition-all cursor-pointer active:scale-[0.99]"
+            className="w-full py-3 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-40 text-zinc-950 text-sm font-bold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer active:scale-[0.99]"
           >
             {isGenerating ? (
               <span className="flex items-center gap-2">
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-4 h-4 border-2 border-zinc-950/30 border-t-zinc-950 rounded-full animate-spin" />
                 <span>Crafting README ({generateProgress}%)...</span>
               </span>
             ) : (
               <>
-                <Sparkles className="w-4 h-4" />
-                <span>Generate My README ⚡</span>
+                <Sparkles className="w-4 h-4 text-cyan-600" />
+                <span>Generate My README</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </>
             )}
           </button>
         </div>
 
-        {/* Feature summary footers */}
+        {/* Feature summary footers with Lucide icons */}
         <div className="grid grid-cols-3 gap-3 text-center text-zinc-500 text-[11px]">
-          <div className="p-2 rounded-xl bg-zinc-950/60 border border-zinc-900">
-            <span className="text-zinc-300 font-semibold block">👾 8-Bit Pixel Desk</span>
-            <span>Default Animated GIF</span>
+          <div className="p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800 flex flex-col items-center gap-1">
+            <span className="text-zinc-300 font-medium flex items-center gap-1.5">
+              <Code2 className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Pixel Art & GIFs</span>
+            </span>
+            <span className="text-[10px] text-zinc-500">Live Header Visuals</span>
           </div>
-          <div className="p-2 rounded-xl bg-zinc-950/60 border border-zinc-900">
-            <span className="text-zinc-300 font-semibold block">💻 Cyber Terminal</span>
-            <span>Neofetch Dynamic Specs</span>
+          <div className="p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800 flex flex-col items-center gap-1">
+            <span className="text-zinc-300 font-medium flex items-center gap-1.5">
+              <Terminal className="w-3.5 h-3.5 text-purple-400" />
+              <span>Cyber Terminal</span>
+            </span>
+            <span className="text-[10px] text-zinc-500">Neofetch Dynamic Specs</span>
           </div>
-          <div className="p-2 rounded-xl bg-zinc-950/60 border border-zinc-900">
-            <span className="text-zinc-300 font-semibold block">⚡ 1-Click Copy</span>
-            <span>GitHub Actions Arcade</span>
+          <div className="p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800 flex flex-col items-center gap-1">
+            <span className="text-zinc-300 font-medium flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-emerald-400" />
+              <span>1-Click Copy</span>
+            </span>
+            <span className="text-[10px] text-zinc-500">Deterministic Markdown</span>
           </div>
         </div>
       </div>
