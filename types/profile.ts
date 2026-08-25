@@ -168,14 +168,14 @@ export interface TerminalCardConfig {
   programmingLanguages: string; // e.g. "Python, TypeScript, JS"
   frameworks: string; // e.g. "React, Next.js"
   spokenLanguages: string; // e.g. "English, Hindi"
-  repos: number; // e.g. 158
-  contributedRepos: number; // e.g. 190
-  stars: number; // e.g. 30
-  commits: number; // e.g. 2338
-  followers: number; // e.g. 42
-  linesOfCode: number; // e.g. 3678495
-  linesAdded: number; // e.g. 9255106
-  linesDeleted: number; // e.g. 5576611
+  repos?: number; // e.g. 158
+  contributedRepos?: number; // e.g. 190
+  stars?: number; // e.g. 30
+  commits?: number; // e.g. 2338
+  followers?: number; // e.g. 42
+  linesOfCode?: number; // e.g. 3678495
+  linesAdded?: number; // e.g. 9255106
+  linesDeleted?: number; // e.g. 5576611
   avatarEffect: 'photo_clean' | 'halftone_ascii' | 'pixel_cyber' | 'subtle_monochrome' | 'pixel_retro' | 'cyber_glow' | 'photo' | 'ascii_simple';
   themeColor: 'cyan' | 'matrix_green' | 'amber' | 'dracula' | 'tokyonight' | 'solar_sunset';
 }

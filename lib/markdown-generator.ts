@@ -717,6 +717,8 @@ function renderQuoteSection(section: ProfileSection, profile: ProfileData): stri
 
 function renderFooterSection(section: ProfileSection, profile: ProfileData): string {
   const isCenter = profile.theme.alignment === 'center';
-  const tag = isCenter ? `<div align="center">\n  <p>Crafted with ❤️ using <a href="https://github.com">GitProfile</a></p>\n</div>` : `\n---\n_Generated with GitProfile_`;
+  const tag = isCenter
+    ? `<div align="center">\n  <p>Crafted with ❤️ using <a href="https://github.com/thepratik4/github-profile-generator">GitProfile</a></p>\n</div>`
+    : `\n---\n_Generated with [GitProfile](https://github.com/thepratik4/github-profile-generator)_`;
   return tag;
 }

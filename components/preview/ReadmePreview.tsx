@@ -17,7 +17,11 @@ import {
   EyeOff, 
   Image as ImageIcon,
   Layers,
-  Sparkle
+  Sparkle,
+  Star,
+  FolderGit2,
+  Zap,
+  Code2,
 } from 'lucide-react';
 import { ProfileData, ProfileSection } from '@/types/profile';
 import { generateMarkdown, generateSingleSectionMarkdown } from '@/lib/markdown-generator';
@@ -117,7 +121,8 @@ const SmartReadmeImage = memo(function SmartReadmeImage({
         <span className="block my-3 p-4 rounded-xl bg-zinc-900/90 border border-amber-500/30 text-zinc-200 text-xs shadow-md">
           <span className="flex items-center justify-between border-b border-zinc-800 pb-2 mb-3">
             <span className="font-bold flex items-center gap-1.5 text-amber-400">
-              ⚡ LeetCode Profile: @{profile.leetcode?.username || username}
+              <Zap className="w-3.5 h-3.5" />
+              <span>LeetCode Profile: @{profile.leetcode?.username || username}</span>
             </span>
             <span className="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400">Live Card</span>
           </span>
@@ -150,9 +155,18 @@ const SmartReadmeImage = memo(function SmartReadmeImage({
             <span className="text-[10px] text-emerald-400 font-mono">Synced</span>
           </span>
           <span className="space-y-1 text-[11px] text-zinc-300 block">
-            <span className="block">⭐ Total Stars Earned: <strong>{totalStars}</strong></span>
-            <span className="block">📦 Public Repositories: <strong>{profile.repositories?.length || 0}</strong></span>
-            <span className="block">🔥 Top Languages: <strong>{topSkills || 'TypeScript, React'}</strong></span>
+            <span className="flex items-center gap-1.5">
+              <Star className="w-3 h-3 text-amber-400 fill-amber-400/20" />
+              <span>Total Stars Earned: <strong>{totalStars}</strong></span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <FolderGit2 className="w-3 h-3 text-cyan-400" />
+              <span>Public Repositories: <strong>{profile.repositories?.length || 0}</strong></span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Code2 className="w-3 h-3 text-blue-400" />
+              <span>Top Languages: <strong>{topSkills || 'TypeScript, React'}</strong></span>
+            </span>
           </span>
         </span>
       );

@@ -39,6 +39,7 @@ import {
   Globe,
   Share2,
   Image as ImageIcon,
+  Star,
 } from 'lucide-react';
 import {
   ProfileData,
@@ -52,6 +53,8 @@ import {
   SocialLink,
   TerminalCardConfig,
 } from '@/types/profile';
+import { BrandLogo } from '@/components/ui/BrandLogo';
+import { GitHubRepoButton } from '@/components/ui/GitHubRepoButton';
 import { generateMarkdown } from '@/lib/markdown-generator';
 import { TEMPLATE_DEFINITIONS, applyTemplateToProfile } from '@/lib/templates';
 import { SKILLS_CATALOG, searchSkills } from '@/lib/skills-catalog';
@@ -288,7 +291,7 @@ export function ProfileBuilder({ initialProfile, onReset }: ProfileBuilderProps)
       type: 'custom_markdown',
       title: 'Custom Section',
       enabled: true,
-      customContent: '### 🚀 Custom Section Title\n\nAdd your custom markdown or HTML content here!',
+      customContent: '### Custom Section Title\n\nAdd your custom markdown or HTML content here!',
     };
     updateProfile((prev) => ({
       ...prev,
@@ -499,17 +502,13 @@ export function ProfileBuilder({ initialProfile, onReset }: ProfileBuilderProps)
       <header className="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800 bg-[#0B0F19]/95 backdrop-blur-md shrink-0 z-20">
         {/* Left branding & profile name */}
         <div className="flex items-center gap-3">
-          <button
-            type="button"
+          <BrandLogo
+            size="sm"
+            showText
+            textSuffix="Studio"
             onClick={onReset}
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-            title="Start new profile / Go home"
-          >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 text-sm">
-              ⚡
-            </div>
-            <span className="font-bold text-white text-sm tracking-tight hidden sm:inline-block">GitProfile Studio</span>
-          </button>
+            className="cursor-pointer hover:opacity-90 transition-opacity"
+          />
 
           <span className="text-zinc-700 hidden sm:inline">/</span>
 
@@ -563,6 +562,9 @@ export function ProfileBuilder({ initialProfile, onReset }: ProfileBuilderProps)
 
         {/* Right action buttons */}
         <div className="flex items-center gap-2">
+          {/* GitHub Repo Button with live Stars/Forks */}
+          <GitHubRepoButton variant="navbar" className="hidden xl:flex" />
+
           {/* Export JSON */}
           <button
             id="btn-export-config-json"
@@ -1704,7 +1706,10 @@ export function ProfileBuilder({ initialProfile, onReset }: ProfileBuilderProps)
                         >
                           <div className="truncate mr-2">
                             <span className="font-semibold text-zinc-200 block truncate">{repo.name}</span>
-                            <span className="text-[10px] text-zinc-500">⭐ {repo.stars || 0} stars</span>
+                            <span className="text-[10px] text-zinc-500 flex items-center gap-1">
+                              <Star className="w-3 h-3 text-amber-400 fill-amber-400/20" />
+                              <span>{repo.stars || 0} stars</span>
+                            </span>
                           </div>
                           <button
                             type="button"

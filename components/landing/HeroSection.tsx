@@ -14,6 +14,7 @@ import {
   FileCode2,
   Zap,
 } from 'lucide-react';
+import { GitHubRepoButton } from '@/components/ui/GitHubRepoButton';
 
 interface HeroSectionProps {
   onStart: (username?: string) => void;
@@ -33,19 +34,23 @@ export function HeroSection({ onStart, onExploreTemplates }: HeroSectionProps) {
       {/* Background Architectural Subtle Lighting */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[320px] bg-gradient-to-b from-cyan-500/10 via-blue-500/5 to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
 
-      {/* Top Pill / Badge */}
+      {/* Top Pill & GitHub Stars/Forks Badge */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800/90 text-xs text-zinc-300 backdrop-blur-xl mb-8 shadow-sm hover:border-zinc-700 transition-colors"
+        className="flex flex-wrap items-center justify-center gap-3 mb-8"
       >
-        <span className="flex h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
-        <span className="font-mono font-medium text-zinc-200">git profile --generate</span>
-        <span className="text-zinc-600">|</span>
-        <span className="text-zinc-400 flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Zero-Hallucination Engine</span>
-        </span>
+        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800/90 text-xs text-zinc-300 backdrop-blur-xl shadow-sm hover:border-zinc-700 transition-colors">
+          <span className="flex h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
+          <span className="font-mono font-medium text-zinc-200">git profile --generate</span>
+          <span className="text-zinc-600">|</span>
+          <span className="text-zinc-400 flex items-center gap-1">
+            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Zero-Hallucination Engine</span>
+          </span>
+        </div>
+
+        <GitHubRepoButton variant="navbar" />
       </motion.div>
 
       {/* Headline: Clean, Crisp, High-Contrast Titanium & Cyan */}

@@ -3,7 +3,22 @@
 import React, { useState } from 'react';
 import { CURATED_GIF_GALLERY } from '@/lib/gif-gallery';
 import { GifMediaItem } from '@/types/profile';
-import { Sparkles, X, Image as ImageIcon, Check, Copy, ExternalLink, Plus, Search } from 'lucide-react';
+import {
+  Sparkles,
+  X,
+  Image as ImageIcon,
+  Check,
+  Copy,
+  ExternalLink,
+  Plus,
+  Search,
+  Terminal,
+  Palette,
+  Gamepad2,
+  Coffee,
+  Layers,
+  Link2,
+} from 'lucide-react';
 
 interface GifGalleryModalProps {
   isOpen: boolean;
@@ -28,12 +43,12 @@ export function GifGalleryModal({
   if (!isOpen) return null;
 
   const categories = [
-    { id: 'all', label: 'All Visuals' },
-    { id: 'coding', label: '⚡ Hacker & Coding' },
-    { id: 'banners', label: '🎨 Animated Banners' },
-    { id: 'retro_pixel', label: '👾 Retro 8-Bit' },
-    { id: 'anime_lofi', label: '☕ Lofi & Anime' },
-    { id: 'minimal', label: '✨ Space & Minimal' },
+    { id: 'all', label: 'All Visuals', icon: Layers },
+    { id: 'coding', label: 'Hacker & Coding', icon: Terminal },
+    { id: 'banners', label: 'Animated Banners', icon: Palette },
+    { id: 'retro_pixel', label: 'Retro 8-Bit', icon: Gamepad2 },
+    { id: 'anime_lofi', label: 'Lofi & Anime', icon: Coffee },
+    { id: 'minimal', label: 'Space & Minimal', icon: Sparkles },
   ];
 
   const filteredGifs = CURATED_GIF_GALLERY.filter((item) => {
@@ -112,8 +127,9 @@ export function GifGalleryModal({
 
           {/* Custom URL Input Bar */}
           <form onSubmit={handleApplyCustom} className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-3">
-            <span className="text-xs font-semibold text-zinc-300 block">
-              🔗 Or Embed Any Custom GIF / Image URL
+            <span className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+              <Link2 className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Or Embed Any Custom GIF / Image URL</span>
             </span>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
@@ -126,9 +142,9 @@ export function GifGalleryModal({
               <button
                 type="submit"
                 disabled={!customUrl.trim()}
-                className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-40 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md"
+                className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 disabled:opacity-40 text-zinc-950 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-95"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 text-zinc-900" />
                 <span>Embed URL</span>
               </button>
             </div>
@@ -137,20 +153,24 @@ export function GifGalleryModal({
           {/* Category Tabs & Search */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    selectedCategory === cat.id
-                      ? 'bg-zinc-700 text-white'
-                      : 'bg-zinc-800/60 text-zinc-400 hover:text-zinc-200'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
+              {categories.map((cat) => {
+                const Icon = cat.icon;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1.5 ${
+                      selectedCategory === cat.id
+                        ? 'bg-zinc-700 text-white shadow-sm'
+                        : 'bg-zinc-800/60 text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="relative">

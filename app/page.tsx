@@ -10,7 +10,9 @@ import { ReadmePreview } from '@/components/preview/ReadmePreview';
 import { createInitialDemoProfile, normalizeProfileData } from '@/lib/initial-data';
 import { ProfileData, TemplatePreset } from '@/types/profile';
 import { applyTemplateToProfile } from '@/lib/templates';
-import { Github, Sparkles, Code2, Heart, ExternalLink, Zap } from 'lucide-react';
+import { Sparkles, Code2, Heart, ExternalLink, Zap } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
+import { GitHubRepoButton } from '@/components/ui/GitHubRepoButton';
 
 function subscribeStorage(callback: () => void) {
   window.addEventListener('storage', callback);
@@ -95,33 +97,25 @@ export default function HomePage() {
       <nav className="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-cyan-400 shadow-md">
-              <Zap className="w-5 h-5 fill-cyan-400/20 text-cyan-400" />
-            </div>
-            <div>
-              <span className="font-extrabold text-lg tracking-tight text-white">GitProfile</span>
-              <span className="text-[10px] ml-2 px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-zinc-800 font-semibold uppercase">
-                Open Source
-              </span>
-            </div>
+            <BrandLogo
+              size="md"
+              showText
+              badgeText="Open Source"
+              onClick={() => setView('landing')}
+              className="cursor-pointer hover:opacity-95 transition-opacity"
+            />
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-medium">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs font-medium">
             <a
               href="#templates-gallery"
               className="text-zinc-400 hover:text-zinc-200 hidden sm:inline-block transition-colors"
             >
               Templates
             </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-zinc-400 hover:text-zinc-200 transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              <span className="hidden sm:inline">GitHub</span>
-            </a>
+
+            <GitHubRepoButton variant="navbar" />
+
             {view === 'landing' ? (
               <button
                 id="btn-nav-get-started"
@@ -212,15 +206,15 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="border-t border-zinc-800/80 bg-zinc-950 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-zinc-500">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-zinc-300">GitProfile Pro</span>
-            <span>—</span>
-            <span>Open-Source Next-Gen GitHub Profile README Builder</span>
+          <div className="flex items-center gap-3">
+            <BrandLogo size="xs" showText textSuffix="Pro" onClick={() => setView('landing')} />
+            <span className="text-zinc-700 hidden sm:inline">•</span>
+            <span className="text-zinc-400 hidden sm:inline">Next-Gen GitHub Profile README Builder</span>
           </div>
 
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span>Built with Next.js 15, Tailwind & Gemini 3.7</span>
-            <span>•</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-zinc-400">
+            <GitHubRepoButton variant="footer" />
+            <span className="hidden sm:inline">•</span>
             <span className="flex items-center gap-1">
               Made with <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" /> for Developers
             </span>

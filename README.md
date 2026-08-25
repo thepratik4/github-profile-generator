@@ -27,8 +27,8 @@ GitProfile is an open-source, intelligent web application for generating high-im
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/gitprofile.git
-cd gitprofile
+git clone https://github.com/thepratik4/github-profile-generator.git
+cd github-profile-generator
 
 # Install dependencies
 npm install
