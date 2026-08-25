@@ -1,0 +1,6 @@
+{
+  "name": "GitProfile - AI GitHub Profile README Generator",
+  "description": "Next-generation intelligent GitHub Profile README builder that analyzes GitHub activity, parses resumes, crafts tailored profiles, and generates live-customizable Markdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
